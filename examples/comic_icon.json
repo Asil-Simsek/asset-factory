@@ -1,0 +1,16 @@
+{
+  "game_id": "clockwork_forest",
+  "asset_id": "energy_lantern_01",
+  "style": "comic_bold_2d",
+  "theme": "playful clockwork forest adventure",
+  "palette": "turquoise, warm gold, deep violet shadows, small coral accents",
+  "subject": "One original acorn-shaped brass energy lantern with an opaque turquoise crystal core. A wide circular handle at the top, three large brass shell segments, two simple coral bolts and a small leaf-shaped switch. Chunky playful proportions, thick dark outer contour, narrower internal lines, two clearly separated cel-shaded shadow tones and broad simple highlights. The lantern is the dominant subject and remains easy to recognize at small icon size. No face, no writing, no extra items.",
+  "negative_prompt": "thin sketchy lines, excessive tiny details, realistic textures",
+  "output_kind": "framed_icon",
+  "reference_mode": "none",
+  "seed": 12345,
+  "resolution": 1024,
+  "steps": 30,
+  "guidance": 6.0,
+  "max_prompt_chunks": 8
+}

@@ -1,0 +1,16 @@
+{
+  "game_id": "loot_world",
+  "asset_id": "chest_01",
+  "subject": "one wooden treasure chest, teal bands, magenta straps, golden padlock, slightly open lid",
+  "style": "mobile_casual_prop_v1",
+  "theme": "",
+  "palette": "",
+  "output_kind": "transparent_prop",
+  "reference_mode": "none",
+  "prompt_encoding": "auto",
+  "steps": 32,
+  "guidance": 6.5,
+  "resolution": 1024,
+  "seed": 12345,
+  "background": "white"
+}

@@ -1,0 +1,14 @@
+{
+  "game_id": "candy_factory",
+  "asset_id": "jelly_master",
+  "subject": "one red opaque jelly candy cube",
+  "style": "casual_2d",
+  "seed": 12345,
+  "resolution": 1024,
+  "steps": 25,
+  "guidance": 6.0,
+  "background": "white",
+  "key_tolerance": 35,
+  "key_feather": 25,
+  "renderer": "sdxl"
+}

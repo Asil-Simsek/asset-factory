@@ -1,0 +1,12 @@
+{
+  "dataset_id": "my_own_props_v1",
+  "notice": "TEMPLATE ONLY. Replace every placeholder with verified source information. Not an approved training dataset.",
+  "items": [{
+    "path_or_id": "my_original_art/prop_001.png",
+    "sha256": "REPLACE_WITH_ACTUAL_FILE_SHA256",
+    "source": "REPLACE_WITH_CREATOR_AND_SOURCE",
+    "license": "REPLACE_WITH_ACTUAL_LICENSE_OR_OWNERSHIP",
+    "rights_to_train": false,
+    "caption": "REPLACE_WITH_ACCURATE_CAPTION"
+  }]
+}

@@ -1,0 +1,12 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asset Factory - Stil Egitimi</title><link rel="stylesheet" href="/static/training.css"><script src="/static/training.js" defer></script></head>
+<body><header><div><span class="eyebrow">CROSS GAME FACTORY / V1.3</span><h1>Tek stil. Gercek LoRA egitimi.</h1><p>Outlined Casual: kalin kontur, iri formlar, canli renkler, sade boyali yuzeyler.</p></div><a href="/">Uretim ekranina don</a></header>
+<main><section class="intro"><strong>Bu ekran veri hazirlar; GPU egitimi terminalden baslatilir.</strong><p>Bir eserin cizim dilini hedeflemek, o eserin dosyalarini ticari egitimde kullanma izni demek degildir. Kaynak, lisans ve hak kaydini her gorsel icin doldur. Onaylar kullanici beyanidir; otomatik hukuki kontrol yapilmaz.</p><p>Ilk prop pilotuna karakter afisleri, ikon tablolari, tarayici ekran goruntuleri ve ikinci ornekteki gercekci malzemeleri karistirma. Her gorsel tek, temiz ve ayni cizim dilinde olsun.</p></section>
+<section class="toolbar"><div><label class="file-label">Egitim gorsellerini sec<input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><button id="upload">Secilenleri yerel kutuphaneye ekle</button><button id="scan">Klasoru yeniden tara</button><button id="prepare" class="primary">Kaydedilmis veri setini hazirla</button></div><p id="counts">Baglaniyor...</p><p class="small">GPU denemesi: en az 4 egitim + 1 dogrulama. Stil pilotu: en az 24 egitim + 4 dogrulama, egitimde 4 nesne kategorisi. Bunlar yazilim esikleri; kalite garantisi veya evrensel veri gereksinimi degildir.</p><div id="message" role="status"></div></section>
+<section class="workflow"><h2>Kayit sonrasi PowerShell akisi</h2><p>Uretim sunucusunu <strong>Ctrl+C</strong> ile durdur. Ilk iki komut GPU/bellek denemesidir; iyi stil ogrendigini gostermez.</p><pre>.\.venv\Scripts\python.exe -m asset_factory train-check --smoke
+.\.venv\Scripts\python.exe -m asset_factory train-style --smoke
+
+# En az 24 + 4 onayli gorsel hazir oldugunda:
+.\.venv\Scripts\python.exe -m asset_factory train-style
+.\.venv\Scripts\python.exe -m asset_factory validate-style</pre><p>Egitim ayari <code>training/outlined_casual_v1/train_config.json</code> dosyasinda. Varsayilan: 768 px, rank 16, 1000 adim, batch 1, accumulation 4. Sure ve VRAM bu GPU'da olculecek.</p></section>
+<div id="cards" class="cards"></div><section class="runs"><h2>Egitim kayitlari</h2><pre id="runs">Henuz okunmadi.</pre></section></main></body></html>
