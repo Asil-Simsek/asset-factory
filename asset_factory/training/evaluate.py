@@ -97,15 +97,15 @@ def validate(workspace: Path, settings, run_id=None, checkpoint=None, *, scale=1
             write_json(output_dir / "validation.json", receipt)
             write_json(run_dir / "last_validation.json", {"path": str(output_dir.relative_to(run_dir)),
                        "receipt_sha256": digest_file(output_dir / "validation.json")})
-            lines = ["<!doctype html><html lang='tr'><meta charset='utf-8'><title>Stil karsilastirmasi</title>",
+            lines = ["<!doctype html><html lang='en'><meta charset='utf-8'><title>Style comparison</title>",
                      "<style>body{font:16px system-ui;max-width:1100px;margin:30px auto;background:#eceff3;color:#182232}"
                      "section{background:white;padding:18px;margin:22px 0;border-radius:12px}"
                      ".pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}img{width:100%}</style>",
-                     "<h1>Base SDXL / Egitilmis LoRA</h1><p>Sol: taban model. Sag: LoRA. "
-                     "Ayni prompt, seed ve uretim ayarlari. Bu sayfa otomatik stil onayi VERMEZ.</p>"]
+                     "<h1>Base SDXL / Trained LoRA</h1><p>Left: base model. Right: LoRA. "
+                     "Same prompt, seed and generation settings. This page does NOT approve a style automatically.</p>"]
             for pair in pairs:
                 lines.append(f"<section><h2>{html.escape(pair['subject'])}</h2><p>Seed: {pair['seed']}</p>"
-                             f"<div class='pair'><figure><figcaption>Taban SDXL</figcaption><img src='{pair['base']}'></figure>"
+                             f"<div class='pair'><figure><figcaption>Base SDXL</figcaption><img src='{pair['base']}'></figure>"
                              f"<figure><figcaption>LoRA ({scale})</figcaption><img src='{pair['lora']}'></figure></div></section>")
             lines.append("</html>")
             (output_dir / "comparison.html").write_text("\n".join(lines), encoding="utf-8")

@@ -4,6 +4,16 @@ A local, offline-capable generator for 2D mobile-game assets (props and icons), 
 
 The pipeline targets a single consumer GPU (RTX 3060 12 GB) and is driven from a small web dashboard.
 
+## Screenshots
+
+The screenshots were taken in demo mode, so the images are geometric test shapes rather than SDXL output.
+
+![Dashboard with the generation queue and the new asset form](01-dashboard.png)
+
+| Human review | Style training page |
+| --- | --- |
+| <img src="02-review.png" alt="Review panel with QA result, checklist and approve or reject buttons" width="360"> | <img src="03-training.png" alt="Training page for dataset preparation" width="560"> |
+
 ## Highlights
 
 - **Local SDXL inference** with `diffusers`: SDXL Base 1.0, fp16 safetensors, model CPU offload.
@@ -119,7 +129,7 @@ The suite runs on CPU and does not need model weights. The V1.3 report ([TEST_RE
 
 ## Documentation
 
-The detailed guides are in Turkish:
+The detailed guides are written in Turkish, and their screenshots and UI labels refer to the earlier Turkish interface:
 
 - [GUIDE_TR.md](GUIDE_TR.md): original installation and usage guide
 - [UPDATE_V1_1.md](UPDATE_V1_1.md): style references, long prompts, output kinds

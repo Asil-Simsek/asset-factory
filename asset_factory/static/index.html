@@ -1,62 +1,62 @@
 <!doctype html>
-<html lang="tr"><head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Local Asset Factory</title><link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script>
 </head><body>
-<header><div><span class="eyebrow">CROSS GAME FACTORY ENGINE</span><h1>Asset Factory <small>V1.3</small></h1></div><div id="health">Bağlanıyor...</div></header>
+<header><div><span class="eyebrow">CROSS GAME FACTORY ENGINE</span><h1>Asset Factory <small>V1.3</small></h1></div><div id="health">Connecting...</div></header>
 <div id="banner" class="notice"></div><div id="message" role="status"></div>
-<nav class="notice"><a href="/training">Stil egitimi / veri seti yonetimi</a><span id="style-lock-hint"></span></nav>
+<nav class="notice"><a href="/training">Style training / dataset management</a><span id="style-lock-hint"></span></nav>
 <main><section class="panel">
-<h2>Yeni asset</h2><p class="muted">Mobil oyun objeleri: temiz kontur, buyuk formlar, canli renk ve boyali hacim. Bu bir egitilmis model degil, kontrol edilebilir uretim tarifi.</p>
-<div class="recipe-box"><strong>Mobile Casual Prop</strong><p class="muted small">Ayni objenin varyanti ile baska bir objeye stil aktarmak farkli islemlerdir.</p>
-<div class="row"><button type="button" id="apply-mobile">Mobil prop ayarlari</button><button type="button" id="chest-variant">Sandik / referans varyanti</button><button type="button" id="new-subject">Baska obje / yalniz stil</button></div></div>
+<h2>New asset</h2><p class="muted">Mobile game props: clean outlines, large shapes, vivid color and painted volume. This is a controllable generation recipe, not a trained model.</p>
+<div class="recipe-box"><strong>Mobile Casual Prop</strong><p class="muted small">Making a variant of the same object and transferring its style to another object are different operations.</p>
+<div class="row"><button type="button" id="apply-mobile">Mobile prop settings</button><button type="button" id="chest-variant">Chest / reference variant</button><button type="button" id="new-subject">New object / style only</button></div></div>
 <form id="job-form">
-<div class="row"><label>Oyun ID<input name="game_id" value="loot_world" pattern="[a-z0-9][a-z0-9_-]{0,63}" required></label><label>Asset ID<input name="asset_id" value="chest_01" pattern="[a-z0-9][a-z0-9_-]{0,63}" required></label></div>
-<div class="row"><label>Cizim stili<select name="style"><option value="outlined_casual_v1">Outlined Casual (egitilmis LoRA gerekir)</option><option value="mobile_casual_prop_v1" selected>Mobile Casual Prop</option><option value="comic_bold_2d">Bold Comic 2D</option><option value="casual_2d">Casual 2D</option><option value="soft_3d">Soft 3D</option></select></label><label>Cikti turu<select name="output_kind" id="output-kind"><option value="framed_icon">Cerceveli ikon - arka plan kalir</option><option value="transparent_prop" selected>Seffaf prop - duz arka plan silinir</option><option value="illustration">Tam illustrasyon - arka plan kalir</option></select></label></div>
-<label>Tema / evren (Ingilizce)<input name="theme" maxlength="600" value="" placeholder="Istege bagli; ornek: playful fantasy"></label>
-<label>Renk paleti (Ingilizce)<input name="palette" maxlength="500" value="" placeholder="Istege bagli; ornek: teal, gold, magenta"></label>
-<div class="row"><button type="button" id="save-profile">Oyun stil profilini kaydet</button><button type="button" id="load-profile">Bu oyunun profilini yukle</button></div>
-<label>Ayrintili prompt (Ingilizce, en fazla 6000 karakter)<textarea name="subject" id="subject" maxlength="6000" rows="8" required>one wooden treasure chest, teal bands, magenta straps, golden padlock, slightly open lid</textarea></label>
+<div class="row"><label>Game ID<input name="game_id" value="loot_world" pattern="[a-z0-9][a-z0-9_-]{0,63}" required></label><label>Asset ID<input name="asset_id" value="chest_01" pattern="[a-z0-9][a-z0-9_-]{0,63}" required></label></div>
+<div class="row"><label>Art style<select name="style"><option value="outlined_casual_v1">Outlined Casual (needs a trained LoRA)</option><option value="mobile_casual_prop_v1" selected>Mobile Casual Prop</option><option value="comic_bold_2d">Bold Comic 2D</option><option value="casual_2d">Casual 2D</option><option value="soft_3d">Soft 3D</option></select></label><label>Output type<select name="output_kind" id="output-kind"><option value="framed_icon">Framed icon - background kept</option><option value="transparent_prop" selected>Transparent prop - flat background removed</option><option value="illustration">Full illustration - background kept</option></select></label></div>
+<label>Theme / world (English)<input name="theme" maxlength="600" value="" placeholder="Optional, e.g. playful fantasy"></label>
+<label>Color palette (English)<input name="palette" maxlength="500" value="" placeholder="Optional, e.g. teal, gold, magenta"></label>
+<div class="row"><button type="button" id="save-profile">Save game style profile</button><button type="button" id="load-profile">Load this game's profile</button></div>
+<label>Detailed prompt (English, up to 6000 characters)<textarea name="subject" id="subject" maxlength="6000" rows="8" required>one wooden treasure chest, teal bands, magenta straps, golden padlock, slightly open lid</textarea></label>
 <div id="subject-count" class="muted small"></div>
-<label>Ek negatif prompt (istemeyen ayrintilar)<textarea name="negative_prompt" maxlength="2500" rows="3" placeholder="thin sketchy lines, excessive tiny details, realistic textures"></textarea></label>
-<label>Prompt isleme<select name="prompt_encoding" id="prompt-encoding"><option value="auto">Auto - kisa metinde standart SDXL, uzunda parcalama</option><option value="native">Native - 75 icerik tokenini asarsa dur</option><option value="chunked">Chunked - V1.1 parcalama yontemi</option></select></label>
-<div class="row"><label>Uzun prompt parca limiti<select name="max_prompt_chunks"><option value="4">4 parca / 300 token</option><option value="8" selected>8 parca / 600 token</option><option value="12">12 parca / 900 token</option><option value="16">16 parca / 1200 token</option></select></label><button id="preview-prompt" type="button">Promptu / tokenlari kontrol et</button></div>
-<details id="prompt-preview"><summary>Modele giden tam prompt</summary><pre id="prompt-preview-text">Kontrol dugmesine bas. Sistem siniri asan metni sessizce kesmez.</pre></details>
-<details class="reference-box" open><summary>Referans gorsel</summary>
-<p class="muted small">Tek bir temiz ornek kullan; ikon tablosu, web sayfasi veya logolu afis yerine izinli bir gorseli onceden kirp. Bu yukleme egitim yapmaz.</p>
-<div class="row"><label>Referans kullanimi<select name="reference_mode" id="reference-mode"><option value="none">Kapali - yalnizca metin</option><option value="style">Stil referansi - IP-Adapter</option><option value="img2img">Taslak / kompozisyon - img2img</option><option value="style_and_shape">Stil + taslak - IP-Adapter + img2img</option></select></label><label><span id="primary-reference-label">Stil referansi</span><select id="reference-list"><option value="">Referans sec</option></select></label></div>
+<label>Extra negative prompt (unwanted details)<textarea name="negative_prompt" maxlength="2500" rows="3" placeholder="thin sketchy lines, excessive tiny details, realistic textures"></textarea></label>
+<label>Prompt handling<select name="prompt_encoding" id="prompt-encoding"><option value="auto">Auto - standard SDXL for short text, chunking for long</option><option value="native">Native - stop above 75 content tokens</option><option value="chunked">Chunked - V1.1 chunking method</option></select></label>
+<div class="row"><label>Long prompt chunk limit<select name="max_prompt_chunks"><option value="4">4 chunks / 300 tokens</option><option value="8" selected>8 chunks / 600 tokens</option><option value="12">12 chunks / 900 tokens</option><option value="16">16 chunks / 1200 tokens</option></select></label><button id="preview-prompt" type="button">Check prompt / tokens</button></div>
+<details id="prompt-preview"><summary>Full prompt sent to the model</summary><pre id="prompt-preview-text">Press the check button. Text over the limit is never silently truncated.</pre></details>
+<details class="reference-box" open><summary>Reference image</summary>
+<p class="muted small">Use a single clean example: crop a permitted image beforehand instead of an icon sheet, web page or poster with logos. Uploading does not train anything.</p>
+<div class="row"><label>Reference mode<select name="reference_mode" id="reference-mode"><option value="none">Off - text only</option><option value="style">Style reference - IP-Adapter</option><option value="img2img">Sketch / composition - img2img</option><option value="style_and_shape">Style + sketch - IP-Adapter + img2img</option></select></label><label><span id="primary-reference-label">Style reference</span><select id="reference-list"><option value="">Choose a reference</option></select></label></div>
 <div id="reference-model-status" class="muted small"></div>
 <div id="reference-preview" class="reference-preview"></div>
 <div id="content-reference-area" hidden>
-<label class="check"><input type="checkbox" id="content-same"><span>Ayni gorseli stil VE taslak olarak kullan (ayni objenin varyanti).</span></label>
-<label>Ayri taslak / icerik referansi<select id="content-reference-list"><option value="">Taslak sec</option></select></label>
-<label>Taslak kadraji<select name="content_reference_fit"><option value="pad">Orani koru, bosluk ekle</option><option value="crop">Merkezden kare kirp</option></select></label>
+<label class="check"><input type="checkbox" id="content-same"><span>Use the same image as style AND sketch (variant of the same object).</span></label>
+<label>Separate sketch / content reference<select id="content-reference-list"><option value="">Choose a sketch</option></select></label>
+<label>Sketch framing<select name="content_reference_fit"><option value="pad">Keep ratio, add padding</option><option value="crop">Center square crop</option></select></label>
 <div id="content-reference-preview" class="reference-preview"></div>
 </div>
 <p id="reference-mode-hint" class="muted small"></p>
-<label>IP-Adapter etki alani<select name="reference_routing" id="reference-routing"><option value="style_only">Yalniz stil katmani - yeni objeler icin baslangic</option><option value="full">Tum katmanlar - referans icerigi de tasinabilir</option></select></label>
-<div class="row"><label>Stil etkisi<input name="reference_scale" type="number" min="0" max="1.5" step="0.05" value="0.65"></label><label>img2img degisim miktari<input name="denoise_strength" type="number" min="0.1" max="1" step="0.01" value="0.30"></label><label>Referans kadraji<select name="reference_fit"><option value="pad">Orani koru, bosluk ekle</option><option value="crop">Merkezden kare kirp</option></select></label></div>
-<p class="muted small">Stil etkisi yalnizca IP-Adapter icin. img2img: dusuk deger referansi daha cok korur; yuksek deger daha fazla degistirir.</p>
-<label>Yeni dosya (PNG / JPEG / WebP, en fazla 8 MiB)<input type="file" id="reference-file" accept="image/png,image/jpeg,image/webp"></label>
-<label>Kaynak / sahiplik notu<input id="reference-source" maxlength="1500" placeholder="Ornek: Kendi cizimim - asset_lab_01"></label>
-<label>Lisans / kullanim izni<input id="reference-license" maxlength="500" placeholder="Ornek: Bana ait veya izin belgesi"></label>
-<label class="check"><input type="checkbox" id="reference-rights"><span>Bu gorseli uretimde referans olarak kullanma hakkim var.</span></label>
-<label>Yuklenen gorseli hangi alana ata?<select id="upload-role"><option value="style">Stil / birincil referans</option><option value="content">Ayri taslak / icerik referansi</option></select></label>
-<button id="upload-reference" type="button">Referansi yerel kutuphaneye yukle</button>
+<label>IP-Adapter scope<select name="reference_routing" id="reference-routing"><option value="style_only">Style layer only - starting point for new objects</option><option value="full">All layers - reference content may carry over</option></select></label>
+<div class="row"><label>Style strength<input name="reference_scale" type="number" min="0" max="1.5" step="0.05" value="0.65"></label><label>img2img change amount<input name="denoise_strength" type="number" min="0.1" max="1" step="0.01" value="0.30"></label><label>Reference framing<select name="reference_fit"><option value="pad">Keep ratio, add padding</option><option value="crop">Center square crop</option></select></label></div>
+<p class="muted small">Style strength applies to IP-Adapter only. img2img: low values keep more of the reference, high values change more.</p>
+<label>New file (PNG / JPEG / WebP, up to 8 MiB)<input type="file" id="reference-file" accept="image/png,image/jpeg,image/webp"></label>
+<label>Source / ownership note<input id="reference-source" maxlength="1500" placeholder="e.g. My own drawing - asset_lab_01"></label>
+<label>License / usage permission<input id="reference-license" maxlength="500" placeholder="e.g. Owned by me, or permission document"></label>
+<label class="check"><input type="checkbox" id="reference-rights"><span>I have the right to use this image as a generation reference.</span></label>
+<label>Assign the uploaded image to<select id="upload-role"><option value="style">Style / primary reference</option><option value="content">Separate sketch / content reference</option></select></label>
+<button id="upload-reference" type="button">Upload reference to local library</button>
 </details>
-<label>Duz arka plan / referans bosluk rengi<select name="background"><option value="white">Beyaz</option><option value="green">Yesil</option><option value="magenta">Magenta</option></select></label>
+<label>Flat background / reference padding color<select name="background"><option value="white">White</option><option value="green">Green</option><option value="magenta">Magenta</option></select></label>
 <p id="output-hint" class="muted small"></p>
-<div class="row"><label>Seed<input name="seed" type="number" min="0" max="4294967295" value="12345" required></label><label>Çözünürlük<select name="resolution"><option value="1024">1024 x 1024</option><option value="768">768 x 768</option></select></label></div>
-<details><summary>Gelişmiş ayarlar</summary>
-<div class="row"><label>Adım<input name="steps" type="number" min="10" max="50" value="32"></label><label>Guidance<input name="guidance" type="number" min="1" max="12" step="0.1" value="6.5"></label></div>
-<div class="row"><label>Key toleransı<input name="key_tolerance" type="number" min="5" max="90" value="35"></label><label>Kenar geçişi<input name="key_feather" type="number" min="1" max="50" value="25"></label></div>
-<div class="row"><label>Kayıtlı LoRA<select name="lora_id" id="loras"><option value="">Yok / Base model</option></select></label><label>LoRA ağırlığı<input name="lora_scale" type="number" min="0" max="1.5" step="0.05" value="0.8"></label></div>
+<div class="row"><label>Seed<input name="seed" type="number" min="0" max="4294967295" value="12345" required></label><label>Resolution<select name="resolution"><option value="1024">1024 x 1024</option><option value="768">768 x 768</option></select></label></div>
+<details><summary>Advanced settings</summary>
+<div class="row"><label>Steps<input name="steps" type="number" min="10" max="50" value="32"></label><label>Guidance<input name="guidance" type="number" min="1" max="12" step="0.1" value="6.5"></label></div>
+<div class="row"><label>Key tolerance<input name="key_tolerance" type="number" min="5" max="90" value="35"></label><label>Edge feather<input name="key_feather" type="number" min="1" max="50" value="25"></label></div>
+<div class="row"><label>Registered LoRA<select name="lora_id" id="loras"><option value="">None / Base model</option></select></label><label>LoRA weight<input name="lora_scale" type="number" min="0" max="1.5" step="0.05" value="0.8"></label></div>
 </details>
-<button class="primary" type="submit">Kuyruğa ekle</button><button id="plan" type="button">Color Sorting: 4 temel obje planla (referanssiz)</button>
-</form><p class="muted small">Aynı anda bir üretim. Arka planla aynı renkli objelerde maske hatası olabilir. Farklı arka plan dene.</p>
+<button class="primary" type="submit">Add to queue</button><button id="plan" type="button">Color Sorting: plan 4 basic objects (no reference)</button>
+</form><p class="muted small">One generation at a time. Objects matching the background color can be masked wrongly; try another background.</p>
 </section><section class="workspace">
-<div class="panel"><div class="section-head"><h2>Üretim kuyruğu</h2><button id="refresh">Yenile</button></div><div id="counts" class="muted"></div><div id="jobs" class="jobs"></div><div class="row"><button id="newer">Daha yeni</button><button id="older">Daha eski</button></div></div>
-<div id="detail" class="panel"><h2>Görsel inceleme</h2><p class="muted">Ham görseli ve şeffaf çıktıyı karşılaştırmak için bir iş seç.</p></div>
+<div class="panel"><div class="section-head"><h2>Generation queue</h2><button id="refresh">Refresh</button></div><div id="counts" class="muted"></div><div id="jobs" class="jobs"></div><div class="row"><button id="newer">Newer</button><button id="older">Older</button></div></div>
+<div id="detail" class="panel"><h2>Image review</h2><p class="muted">Select a job to compare the raw image with the transparent output.</p></div>
 </section></main>
-<footer>V1.2: Mobile Casual Prop / ayri stil + taslak / tek aktif pipeline. Kalite referans, model ve ayarlara baglidir. Teknik QA, telif veya estetik garanti değildir. LoRA eğitimi bu sürüme dahil değildir.</footer>
+<footer>V1.2: Mobile Casual Prop / separate style + sketch / single active pipeline. Quality depends on the reference, model and settings. Technical QA is not a copyright or aesthetic guarantee. LoRA training is not part of this release.</footer>
 </body></html>
